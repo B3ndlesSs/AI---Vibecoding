@@ -19,6 +19,14 @@
 <script>
 (()=>{'use strict';
 const cv=document.getElementById('game'),ctx=cv.getContext('2d'),W=1280,H=640,FLOOR=512;
+
+function addRoundRect(x,y,w,h,r){
+  if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);return}
+  const rad=Math.min(r,w/2,h/2);
+  ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);
+  ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();
+}
+
 const styles=[
   ['shoto','Shoto','All-Rounder','🔥','#6ed8ef','#1e6f9f',310,1.0,1.0,1.0,'balanced','Wave Shot','Rising Upper','Spin Kick','Focus Burst','Dragon Flare'],
   ['rushdown','Rushdown','Relentless Aggressor','🥊','#ff718f','#a82046',400,0.92,1.25,0.9,'striker','Rapid Jab','Dash Elbow','Low Sweep','Blitz Rush','Meteor Barrage'],
@@ -42,186 +50,8 @@ const cpuModes=[['standard','CPU: Standard'],['chill','CPU: Chill'],['aggressive
 const defaultBinds={left:'KeyA',right:'KeyD',down:'KeyS',jump:'Space',airDash:'ShiftLeft',defAtk:'KeyJ',move1:'KeyK',move2:'KeyU',move3:'KeyO',move4:'KeyR',ult:'KeyF',parry:'KeyI',throw:'KeyT',overclock:'KeyN'};
 const bindLabels=[['left','Move Left'],['right','Move Right'],['down','Fast-Fall / Crouch'],['jump','Jump / Double Jump'],['airDash','Air-Dash'],['defAtk','Default Attack'],['move1','Move 1'],['move2','Move 2'],['move3','Move 3'],['move4','Move 4'],['ult','Ultimate (100% Meter)'],['parry','Parry'],['throw','Throw'],['overclock','Overclock Limit']];
 
-let binds={...defaultBinds},listeningAction=null;
+let binds={...defaultBinds},listeningAction=null,overHintTimer=0;
 let keys=new Set(),pressed=new Set(),game=null,last=0,selected='shoto',particles=[],projectiles=[],afterimages=[],shockwaves=[];
 
 function keyName(code){if(!code)return'UNBOUND';if(code.startsWith('Key'))return code.slice(3);if(code.startsWith('Digit'))return code.slice(5);const map={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'SPACE',ShiftLeft:'L-SHIFT',ShiftRight:'R-SHIFT',KeyR:'R',KeyF:'F'};return map[code]||code}
-function renderControlsBar(){const bar=document.getElementById('controlsBar');const items=[`←/→ or ${keyName(binds.left)}/${keyName(binds.right)} Move`,`${keyName(binds.jump)} Jump x2`,`${keyName(binds.airDash)} Air-Dash`,`${keyName(binds.down)} Fast-Fall`,`${keyName(binds.defAtk)} Default`,`${keyName(binds.move1)}/${keyName(binds.move2)}/${keyName(binds.move3)}/${keyName(binds.move4)} Moves 1–4`,`${keyName(binds.ult)} Ultimate`,`${keyName(binds.parry)} Parry`,`${keyName(binds.throw)} Throw`,`${keyName(binds.overclock)} Overclock`];bar.innerHTML=items.map(t=>`<span>${t}</span>`).join('')}
-function renderBindList(){const box=document.getElementById('bindList');box.innerHTML='';bindLabels.forEach(([act,label])=>{const row=document.createElement('div');row.className='bindRow';const span=document.createElement('span');span.textContent=label;const btn=document.createElement('button');btn.type='button';btn.className='keyChip'+(listeningAction===act?' listening':'');btn.textContent=listeningAction===act?'PRESS KEY...':keyName(binds[act]);btn.onclick=()=>{listeningAction=(listeningAction===act?null:act);renderBindList()};row.append(span,btn);box.appendChild(row)})}
-renderControlsBar();
-
-const roster=document.getElementById('roster');styles.forEach(s=>{const b=document.createElement('button');b.className='pick'+(s[0]==='shoto'?' selected':'');b.innerHTML=`<span>${s[3]}</span><b>${s[1]}</b><small>${s[2]}</small>`;b.onclick=()=>{selected=s[0];document.querySelectorAll('.pick').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};roster.appendChild(b)});
-const stageSelect=document.getElementById('stage'),modSelect=document.getElementById('modifier'),cpuSelect=document.getElementById('cpuMode');
-stages.forEach((s,i)=>stageSelect.add(new Option(s,i)));
-mods.forEach((s,i)=>modSelect.add(new Option(s,i)));
-cpuModes.forEach(([v,l])=>cpuSelect.add(new Option(l,v)));
-
-function applyStyle(f,id){const s=styles.find(a=>a[0]===id)||styles[0];f.id=s[0];f.name=s[1];f.style=s[2];f.icon=s[3];f.color=s[4];f.accent=s[5];f.speed=s[6];f.dmgMult=s[7];f.spdMult=s[8];f.rangeMult=s[9];f.silhouette=s[10];f.moveNames=s.slice(11)}
-function fighter(id,x,cpu=false){const f={x,y:FLOOR,vx:0,vy:0,face:x<W/2?1:-1,hp:100,res:0,cpu,id:'',name:'',style:'',icon:'⚡',color:'#6ed8ef',accent:'#1e6f9f',speed:310,dmgMult:1,spdMult:1,rangeMult:1,silhouette:'balanced',moveNames:[],ground:true,jumpsLeft:2,airDashLeft:1,airDashTimer:0,
-  action:null,phase:'',phaseTimer:0,phaseTotal:0.1,didHit:false,cd:{move1:0,move2:0,move3:0,move4:0},
-  parry:0,parryLanded:false,parryRecovery:0,counterBoost:0,over:false,overTime:0,cool:0,hitStun:0,aiTimer:0,anim:0,ghostTimer:0,lastMoveLabel:''};applyStyle(f,id);return f}
-
-function burst(x,y,color,n,spd=240){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=60+Math.random()*spd;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.55,maxLife:.55,color,r:2.5+Math.random()*5})}}
-function spawnProj(owner,x,y,vx,vy,dmg,color,radius=12,life=1.7){projectiles.push({owner,x,y,vx,vy,dmg,color,radius,life,maxLife:life,spin:0})}
-function spawnWave(x,y,color,maxR=130,lineW=5){shockwaves.push({x,y,r:12,maxR,life:0.28,maxLife:0.28,color,lineW})}
-function addGhost(f){afterimages.push({x:f.x,y:f.y,face:f.face,color:f.color,silhouette:f.silhouette,life:0.22,maxLife:0.22})}
-
-function showMenu(){game=null;document.getElementById('hud').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('menu').classList.remove('hidden')}
-function start(){const enemy=styles[Math.floor(Math.random()*styles.length)][0];particles=[];projectiles=[];afterimages=[];shockwaves=[];game={p:fighter(selected,340),e:fighter(enemy,940,true),stage:+stageSelect.value,mod:+modSelect.value,cpuMode:cpuSelect.value,time:99,swapped:false,ended:false,shake:0};if(game.mod===2){game.p.hp=25;game.e.hp=25;game.p.res=100;game.e.res=100}if(game.mod===4){game.p.res=100;game.e.res=100}document.getElementById('menu').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('hud').classList.remove('hidden');updateHud()}
-
-document.getElementById('start').onclick=start;
-document.getElementById('again').onclick=start;
-document.getElementById('exitToMenuTop').onclick=showMenu;
-document.getElementById('exitMatchBtn').onclick=showMenu;
-document.getElementById('resultExit').onclick=showMenu;
-document.getElementById('openBinds').onclick=()=>{listeningAction=null;renderBindList();document.getElementById('bindsModal').classList.remove('hidden')};
-document.getElementById('closeBinds').onclick=()=>{listeningAction=null;renderControlsBar();document.getElementById('bindsModal').classList.add('hidden')};
-document.getElementById('resetBinds').onclick=()=>{binds={...defaultBinds};listeningAction=null;renderBindList();renderControlsBar()};
-document.getElementById('openHelp').onclick=()=>document.getElementById('helpModal').classList.remove('hidden');
-document.getElementById('closeHelp').onclick=()=>document.getElementById('helpModal').classList.add('hidden');
-
-function finish(loser,winner,reason='K.O.'){if(game.ended)return;game.ended=true;loser.hp=0;game.shake=14;spawnWave(loser.x,loser.y-48,'#ff668a',210,7);updateHud();setTimeout(()=>{document.getElementById('resultTitle').textContent=winner===game.p?'YOU WIN — K.O.!':'CPU WINS — K.O.!';document.getElementById('resultCopy').textContent=`${reason} · ${stages[game.stage]} · ${mods[game.mod]}`;document.getElementById('result').classList.remove('hidden')},480)}
-
-function canOverclock(f){return f.hp<=35&&f.res>=100&&f.cool<=0&&!f.over&&f.hitStun<=0}
-function activateOverclock(f){if(!canOverclock(f))return false;f.over=true;f.overTime=12;f.res=0;f.action=null;f.phase='';f.parry=0;f.parryRecovery=0;game.shake=9;spawnWave(f.x,f.y-50,'#ffd568',180,6);burst(f.x,f.y-50,'#ffe568',26,320);burst(f.x,f.y-50,'#63d8ef',14,240);return true}
-
-// [startupSec, activeSec, recoverySec, dmg, reach, force, projSpeed, dashBoost, isUlt]
-const moveSpecs={
-  defAtk:[0.05,0.11,0.13,7,122,0.85,0,50,false],
-  move1:[0.08,0.13,0.17,11,140,1.05,510,0,false],
-  move2:[0.10,0.14,0.20,13,155,1.2,0,300,false],
-  move3:[0.09,0.14,0.19,12,150,1.1,390,-210,false],
-  move4:[0.12,0.17,0.24,16,175,1.38,0,180,false],
-  ult:[0.14,0.25,0.28,28,240,1.8,560,350,true]
-};
-
-function startAction(f,slot){
-  if(f.action||f.hitStun>0||f.parry>0||f.parryRecovery>0)return false;
-  if(slot==='ult'){if(f.res<100)return false;f.res=0}
-  else if(f.cd[slot]>0)return false;
-
-  const spec=moveSpecs[slot];
-  if(!spec)return false;
-  const spd=Math.max(0.75,f.spdMult*(f.over?1.15:1));
-  f.action=slot;
-  f.phase='startup';
-  f.phaseTimer=spec[0]/spd;
-  f.phaseTotal=f.phaseTimer;
-  f.didHit=false;
-  const idxMap={move1:0,move2:1,move3:2,move4:3,ult:4};
-  f.lastMoveLabel=slot==='defAtk'?'Default':(f.moveNames[idxMap[slot]]||slot.toUpperCase());
-
-  const cdMap={move1:1.35,move2:2.1,move3:1.9,move4:2.8};
-  if(cdMap[slot])f.cd[slot]=cdMap[slot];
-
-  if(spec[7]){
-    f.vx=f.face*spec[7]*(f.over?1.15:1);
-    addGhost(f);
-  }
-  if(slot==='ult'){
-    game.shake=10;
-    spawnWave(f.x,f.y-50,'#ffd568',190,6);
-    burst(f.x,f.y-50,'#ffd568',24,330);
-    burst(f.x,f.y-50,f.color,16,250);
-  }
-  return true;
-}
-
-function triggerParry(f){if(f.action||f.hitStun>0||f.parry>0||f.parryRecovery>0)return false;f.parry=0.26;f.parryLanded=false;spawnWave(f.x+f.face*18,f.y-48,'#ffffff',52,3);return true}
-function doThrow(f){if(f.action||f.hitStun>0||f.parry>0||f.parryRecovery>0)return false;const target=f===game.p?game.e:game.p;if(Math.abs(target.x-f.x)<96*f.rangeMult&&Math.abs(target.y-f.y)<108){spawnWave(target.x,target.y-48,'#ffd568',85,4);resolveHit(f,target,15,1.35,true,'Throw');burst(target.x,target.y-50,'#ffd568',18,260);return true}return false}
-
-function resolveHit(attacker,target,damage,force=1,isThrow=false,label='Hit'){
-  if(target.hp<=0||game.ended)return;
-  if(!isThrow&&target.parry>0){
-    target.parry=0;target.parryLanded=true;target.counterBoost=0.95;target.res=Math.min(100,target.res+28);
-    attacker.vx=-attacker.face*270;attacker.hitStun=0.28;attacker.action=null;attacker.phase='';
-    game.shake=7;
-    spawnWave(target.x+target.face*14,target.y-48,'#fff06a',95,5);
-    burst(target.x,target.y-46,'#fff06a',18,270);
-    return;
-  }
-  const cMult=target.counterBoost>0?1.25:1;
-  const oMult=attacker.over?1.18:1;
-  const mMult=game.mod===2?3:1;
-  const actual=damage*(isThrow?1:attacker.dmgMult)*cMult*oMult*mMult;
-  target.hp=Math.max(0,target.hp-actual);
-  target.res=Math.min(100,target.res+actual*2.5);
-  attacker.res=Math.min(100,attacker.res+actual*1.6);
-  const heavyKnock=force*(attacker.silhouette==='juggernaut'||attacker.silhouette==='titan'?1.2:1);
-  target.vx=attacker.face*220*heavyKnock;
-  target.vy=-230*heavyKnock;
-  target.ground=false;
-  target.hitStun=0.17;
-  target.action=null;target.phase='';
-  game.shake=Math.min(14,4+actual*0.4);
-  if(actual>=14||isThrow)spawnWave(target.x,target.y-46,isThrow?'#ffd568':attacker.color,105,4);
-  burst(target.x,target.y-46,isThrow?'#ffd568':attacker.color,14,250);
-  if(game.mod===3)attacker.hp=Math.min(100,attacker.hp+actual*0.45);
-  if(target.hp<=0)finish(target,attacker,label);
-}
-
-function performActiveHitbox(f){
-  const spec=moveSpecs[f.action];
-  if(!spec)return;
-  const enemy=f===game.p?game.e:game.p;
-  const dmg=spec[3];
-  const reach=spec[4]*f.rangeMult;
-  const force=spec[5];
-  const projSpd=spec[6];
-  const isUlt=spec[8];
-
-  if((f.action==='move1'&&['zoner','shoto','rng','puppet','trap'].includes(f.id))||(isUlt&&['zoner','shoto','rng','install'].includes(f.id))){
-    spawnProj(f,f.x+f.face*38,f.y-52,f.face*(projSpd+(f.over?110:0)),0,dmg*(isUlt?1.15:0.9),isUlt?'#ffd568':f.color,isUlt?19:12,isUlt?2.2:1.6);
-    burst(f.x+f.face*32,f.y-52,f.color,8,160);
-    return;
-  }
-  if(f.action==='move4'||isUlt){spawnWave(f.x+f.face*48,f.y-46,isUlt?'#ffd568':f.color,reach*0.75,4)}
-  const dx=(enemy.x-f.x)*f.face;
-  const dy=Math.abs(enemy.y-f.y);
-  if(dx>=-28&&dx<=reach&&dy<120){
-    resolveHit(f,enemy,dmg,force,false,f.lastMoveLabel);
-  }
-}
-
-function held(action){if(action==='left')return keys.has(binds.left)||keys.has('ArrowLeft');if(action==='right')return keys.has(binds.right)||keys.has('ArrowRight');if(action==='down')return keys.has(binds.down)||keys.has('ArrowDown');return keys.has(binds[action])}
-function justPressed(action){if(action==='left')return pressed.has(binds.left)||pressed.has('ArrowLeft');if(action==='right')return pressed.has(binds.right)||pressed.has('ArrowRight');if(action==='down')return pressed.has(binds.down)||pressed.has('ArrowDown');if(action==='jump')return pressed.has(binds.jump)||pressed.has('Space')||pressed.has('ArrowUp');return pressed.has(binds[action])}
-
-function doJumpOrDoubleJump(f){
-  if(f.hitStun>0)return;
-  const jumpVel=game.mod===5?-820:game.mod===6?-460:-640;
-  if(f.ground){f.vy=jumpVel;f.ground=false;f.jumpsLeft=1;burst(f.x,f.y,'#fffaf0',8,130)}
-  else if(f.jumpsLeft>0){f.vy=jumpVel*0.92;f.jumpsLeft--;spawnWave(f.x,f.y,'#63d8ef',54,3);burst(f.x,f.y,'#63d8ef',12,170)}
-}
-
-function doAirDash(f){
-  if(f.ground||f.airDashLeft<=0||f.hitStun>0)return;
-  const dir=held('left')?-1:held('right')?1:f.face;
-  f.face=dir;
-  f.vx=dir*640*(f.over?1.15:1);
-  f.vy=-90;
-  f.airDashLeft--;
-  f.airDashTimer=0.17;
-  addGhost(f);
-  burst(f.x,f.y-44,'#63d8ef',12,190);
-}
-
-function playerControl(f,dt){
-  const left=held('left'),right=held('right'),down=held('down');
-  let dir=(right?1:0)-(left?1:0);
-  if(game.mod===9&&game.time>84)dir=-dir;
-  const speedMod=game.mod===1?1.2:1,boost=f.over?1.15:1;
-
-  if(f.airDashTimer<=0){
-    if(dir){f.face=dir;f.vx+=dir*(f.ground?1750:1050)*dt*speedMod*boost}
-    else{const damp=f.ground?(game.mod===8?0.35:0.002):0.18;f.vx*=Math.pow(damp,dt)}
-    const max=f.speed*speedMod*boost;
-    f.vx=Math.max(-max,Math.min(max,f.vx));
-  }
-  if(!f.ground&&down&&f.vy>-60){f.vy+=1950*dt}
-
-  if(justPressed('jump'))doJumpOrDoubleJump(f);
-  if(justPressed('airDash'))doAirDash(f);
-  if(justPressed('overclock')||((keys.has(binds.move1)&&keys.has(binds.move2))&&(pressed.has(binds.move1)||pressed.has(binds.move2))))activateOverclock(f);
-  if(justPressed('defAtk'))startAction(f,'defAtk');
-  if(justPressed('move1'))startAction(f,'move1');
-  if(justPressed('move2'))startAction
+function renderControlsBar(){const bar=document.getElementById('controlsBar');const items=[`←/→ or ${keyName(binds.left)}/${keyName(binds.right)} Move
