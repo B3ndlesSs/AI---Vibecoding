@@ -1,16 +1,37 @@
-# Cloudbound Clash
+# Overclock Resonance
 
-A bright, cartoony, single-file 2D platform fighter. Pick one of four distinct play styles, then battle a tiny CPU rival across a floating garden arena. Movement has a little extra air control and hang time; hits build damage and launch fighters toward the blast zones.
+A self-contained, browser-based 2.5D fighting game prototype featuring:
 
-## Play
+- Health-bar combat instead of platform-fighter stocks
+- 15 distinct selectable archetypes
+- Light, Medium, Heavy, Unique, Dash/Throw, and Parry controls
+- One-button simplified parry with throws as the direct counter
+- Overclock Resonance limit-break state
+- Health bars and live resonance meters
+- CPU opponents with randomized archetype-aware pressure
+- 10 stage selections and 16 match modifiers
+- Environmental and universal KO presentation hooks
+- Keyboard and touch controls
 
-Open `index.html` in a modern browser. No install, build step, external assets, or network connection required.
+## Run
 
-- **Move:** Left/Right arrows or A/D
-- **Jump:** Up arrow, W, or Space
-- **Attack:** J
-- **Special:** K
-- **Guard:** Hold L
-- **Touch screens:** use the on-screen buttons
+Open `index.html` directly in a modern browser, or serve this directory with:
 
-Choose Ranger for projectiles, Rushdown for speed and a dash, Passive for sturdy defense and a pulse, or Punisher for heavy hits and a ground slam. First fighter to lose all three stocks loses.
+```bash
+python3 -m http.server 8080
+```
+
+Then visit `http://localhost:8080`.
+
+## Controls
+
+- Move: Arrow keys or A/D
+- Jump: Up, W, or Space
+- Light: J
+- Medium: K
+- Heavy: U
+- Unique: O
+- Parry: I
+- Overclock: N, or Medium + Heavy
+
+Touch controls appear automatically on touch-oriented devices.
