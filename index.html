@@ -6,15 +6,38 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%23ffd568' stroke='%2318213d' stroke-width='5'/%3E%3Cpolygon points='36,11 18,35 31,35 27,53 47,28 34,28' fill='%23ff668a' stroke='%2318213d' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Overclock Resonance</title>
 <style>
-:root{--ink:#18213d;--cream:#fffaf0;--cyan:#63d8ef;--pink:#ff668a;--gold:#ffd568}*{box-sizing:border-box}body{margin:0;background:#bdeef7;color:var(--ink);font-family:Trebuchet MS,system-ui,sans-serif}.page{width:min(1320px,100%);margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center}.logo{display:grid;place-items:center;width:50px;height:50px;border:3px solid var(--ink);border-radius:15px;background:var(--gold);box-shadow:4px 4px 0 var(--ink);font-size:26px}.brand h1{margin:0;font-size:clamp(20px,2.8vw,30px)}.brand p{margin:2px 0 0;font-weight:800;color:#576782;font-size:13px}.topActions{display:flex;gap:8px;flex-wrap:wrap}.secBtn{border:2.5px solid var(--ink);border-radius:999px;padding:8px 13px;background:var(--cream);color:var(--ink);font-size:12px;font-weight:1000;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.secBtn:active{transform:translateY(2px)}.secBtn.danger{background:#ffd6e0}.shell{position:relative;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#82d9eb;box-shadow:0 10px 0 #18213d22}canvas{display:block;width:100%;aspect-ratio:2/1}.overlay{position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:15px;background:#18213d66}.overlay.hidden{display:none}.panel{width:min(820px,100%);max-height:95%;overflow:auto;text-align:center;border:3px solid var(--ink);border-radius:22px;padding:16px;background:#fffaf0f7;box-shadow:0 8px 0 #18213d44}.panel h2{font-size:clamp(22px,4vw,38px);margin:2px 0 5px}.panel p{margin:5px 0 12px;font-weight:700;font-size:13px}.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}.pick{border:2px solid #cdd3df;border-radius:13px;padding:7px 4px;background:white;cursor:pointer;transition:transform .08s}.pick.selected{border-color:var(--ink);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px);background:#fff9df}.pick b{display:block;font-size:11px}.pick small{display:block;color:#68738a;font-size:9px;margin-top:2px}.pick span{font-size:20px}.stageRow{display:flex;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap}.stageRow select{min-width:190px;max-width:270px;border:2px solid var(--ink);border-radius:10px;padding:8px;background:white;font-weight:800}.primary{border:3px solid var(--ink);border-radius:999px;padding:10px 24px;background:var(--pink);color:white;font-size:15px;font-weight:1000;cursor:pointer;box-shadow:0 5px 0 var(--ink)}.primary:active{transform:translateY(2px)}.hud{position:absolute;z-index:4;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}.hud.hidden{display:none}.fighterHud{width:42%;padding:7px 10px;border:2.5px solid var(--ink);border-radius:12px;background:#fffaf0ee}.fighterHud.right{text-align:right}.centerHud{display:flex;flex-direction:column;align-items:center;gap:6px}.timerBox{padding:5px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--cream);font-weight:1000;font-size:16px}.exitHudBtn{pointer-events:auto;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;background:#ffd6e0;color:var(--ink);font-weight:1000;font-size:11px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}.name{font-weight:1000;font-size:13px;text-transform:uppercase}.health{height:14px;min-height:14px;margin:5px 0;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#dce1e7}.health i{display:block;width:100%;height:100%;min-height:8px;background:linear-gradient(90deg,#55cf92,#8ce3ab);transition:width .1s}.right .health i{margin-left:auto;background:linear-gradient(90deg,#ffca65,#ff718f)}.meter{height:8px;min-height:8px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#5d6681}.meter i{display:block;width:0;height:100%;min-height:4px;background:linear-gradient(90deg,#ffe778,#ff9b55)}.right .meter i{margin-left:auto}.status{font-size:10px;color:#596580;font-weight:900;min-height:13px;margin-top:2px}.status.ready{color:#d13b62}.status.active{color:#b87700}.bindGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;text-align:left}.bindRow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;background:white;font-weight:900;font-size:12px}.keyChip{border:2px solid var(--ink);border-radius:8px;padding:5px 10px;background:var(--gold);font-weight:1000;font-size:11px;cursor:pointer;min-width:86px;text-align:center}.keyChip.listening{background:var(--pink);color:white}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:10px}.controls span{border:1px solid #18213d22;border-radius:99px;background:#ffffffbb;padding:5px 9px;font-size:11px;font-weight:900}.mobile{display:none;position:absolute;z-index:5;left:8px;right:8px;bottom:8px;justify-content:space-between}.mobile div{display:flex;gap:5px;flex-wrap:wrap;max-width:52%}.mobile button{width:38px;height:38px;border:2px solid var(--ink);border-radius:10px;background:#fffef0d8;font-weight:1000;font-size:10px;touch-action:none}.mobile button.act{background:#ffb1c2d8}@media(pointer:coarse){.mobile{display:flex}.controls{padding-bottom:62px}}@media(max-width:650px){.roster{grid-template-columns:repeat(3,1fr)}.pick small{display:none}.stageRow{flex-direction:column;align-items:center}.stageRow select{width:min(270px,100%)}.bindGrid{grid-template-columns:1fr}.hud{top:5px;left:5px;right:5px}.fighterHud{padding:5px}.name{font-size:10px}}
+:root{--ink:#18213d;--cream:#fffaf0;--cyan:#63d8ef;--pink:#ff668a;--gold:#ffd568}*{box-sizing:border-box}body{margin:0;background:#bdeef7;color:var(--ink);font-family:Trebuchet MS,system-ui,sans-serif}.page{width:min(1320px,100%);margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center}.logo{display:grid;place-items:center;width:50px;height:50px;border:3px solid var(--ink);border-radius:15px;background:var(--gold);box-shadow:4px 4px 0 var(--ink);font-size:26px}.brand h1{margin:0;font-size:clamp(20px,2.8vw,30px)}.brand p{margin:2px 0 0;font-weight:800;color:#576782;font-size:13px}.topActions{display:flex;gap:8px;flex-wrap:wrap}.secBtn{border:2.5px solid var(--ink);border-radius:999px;padding:8px 13px;background:var(--cream);color:var(--ink);font-size:12px;font-weight:1000;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.secBtn:active{transform:translateY(2px)}.secBtn.danger{background:#ffd6e0}.shell{position:relative;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#82d9eb;box-shadow:0 10px 0 #18213d22}canvas{display:block;width:100%;aspect-ratio:2/1}.overlay{position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:15px;background:#18213d66}.overlay.hidden{display:none}.panel{width:min(880px,100%);max-height:95%;overflow:auto;text-align:center;border:3px solid var(--ink);border-radius:22px;padding:16px;background:#fffaf0f7;box-shadow:0 8px 0 #18213d44}.panel h2{font-size:clamp(22px,4vw,36px);margin:2px 0 5px}.panel p{margin:5px 0 10px;font-weight:700;font-size:13px}.rosterLabel{font-weight:1000;font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 4px;color:#18213d}.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:6px 0 10px}.pick{border:2px solid #cdd3df;border-radius:13px;padding:7px 4px;background:white;cursor:pointer;transition:transform .08s}.pick.selected{border-color:var(--ink);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px);background:#fff9df}.pick.selected2{border-color:#d13b62;box-shadow:0 4px 0 #d13b62;transform:translateY(-2px);background:#ffe9ef}.pick b{display:block;font-size:11px}.pick small{display:block;color:#68738a;font-size:9px;margin-top:2px}.pick span{font-size:20px}.stageRow{display:flex;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap}.stageRow select{min-width:175px;max-width:250px;border:2px solid var(--ink);border-radius:10px;padding:8px;background:white;font-weight:800}.primary{border:3px solid var(--ink);border-radius:999px;padding:10px 24px;background:var(--pink);color:white;font-size:15px;font-weight:1000;cursor:pointer;box-shadow:0 5px 0 var(--ink)}.primary:active{transform:translateY(2px)}.hud{position:absolute;z-index:4;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}.hud.hidden{display:none}.fighterHud{width:42%;padding:7px 10px;border:2.5px solid var(--ink);border-radius:12px;background:#fffaf0ee}.fighterHud.right{text-align:right}.centerHud{display:flex;flex-direction:column;align-items:center;gap:6px}.timerBox{padding:5px 12px;border:2.5px solid var(--ink);border-radius:12px;background:var(--cream);font-weight:1000;font-size:16px}.exitHudBtn{pointer-events:auto;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;background:#ffd6e0;color:var(--ink);font-weight:1000;font-size:11px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}.sandboxBar{position:absolute;z-index:6;top:94px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 10px;border:2.5px solid var(--ink);border-radius:999px;background:#fffaf0f2;box-shadow:0 4px 0 #18213d33}.sandboxBar.hidden{display:none}.sbBtn{border:2px solid var(--ink);border-radius:999px;padding:4px 10px;background:var(--gold);color:var(--ink);font-weight:1000;font-size:11px;cursor:pointer}.sbBtn:active{transform:translateY(1px)}.sbBtn.alt{background:var(--cyan)}.name{font-weight:1000;font-size:13px;text-transform:uppercase}.health{height:14px;min-height:14px;margin:5px 0;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#dce1e7}.health i{display:block;width:100%;height:100%;min-height:8px;background:linear-gradient(90deg,#55cf92,#8ce3ab);transition:width .1s}.right .health i{margin-left:auto;background:linear-gradient(90deg,#ffca65,#ff718f)}.meter{height:8px;min-height:8px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#5d6681}.meter i{display:block;width:0;height:100%;min-height:4px;background:linear-gradient(90deg,#ffe778,#ff9b55)}.right .meter i{margin-left:auto}.status{font-size:10px;color:#596580;font-weight:900;min-height:13px;margin-top:2px}.status.ready{color:#d13b62}.status.active{color:#b87700}.bindGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;text-align:left}.bindRow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;background:white;font-weight:900;font-size:12px}.keyChip{border:2px solid var(--ink);border-radius:8px;padding:5px 10px;background:var(--gold);font-weight:1000;font-size:11px;cursor:pointer;min-width:86px;text-align:center}.keyChip.listening{background:var(--pink);color:white}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:10px}.controls span{border:1px solid #18213d22;border-radius:99px;background:#ffffffbb;padding:5px 9px;font-size:11px;font-weight:900}.mobile{display:none;position:absolute;z-index:5;left:8px;right:8px;bottom:8px;justify-content:space-between}.mobile div{display:flex;gap:5px;flex-wrap:wrap;max-width:52%}.mobile button{width:38px;height:38px;border:2px solid var(--ink);border-radius:10px;background:#fffef0d8;font-weight:1000;font-size:10px;touch-action:none}.mobile button.act{background:#ffb1c2d8}@media(pointer:coarse){.mobile{display:flex}.controls{padding-bottom:62px}}@media(max-width:650px){.roster{grid-template-columns:repeat(3,1fr)}.pick small{display:none}.stageRow{flex-direction:column;align-items:center}.stageRow select{width:min(270px,100%)}.bindGrid{grid-template-columns:1fr}.hud{top:5px;left:5px;right:5px}.fighterHud{padding:5px}.name{font-size:10px}.sandboxBar{top:82px;width:94%}}
 </style>
 </head>
-<body><main class="page"><header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>Overclock Resonance</h1><p>1 Default + 4 Moves + 1 Ultimate · Ground & Air Mobility · CPU Intensity</p></div></div><div class="topActions"><button id="openBinds" class="secBtn">⌨️ KEYBINDS</button><button id="openHelp" class="secBtn">⚡ RULES & MOVES</button><button id="exitToMenuTop" class="secBtn danger">EXIT TO MENU</button></div></header>
+<body><main class="page"><header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>Overclock Resonance</h1><p>1P vs CPU · 2P Local VS · Practice Sandbox · 15 Styles</p></div></div><div class="topActions"><button id="openBinds" class="secBtn">⌨️ KEYBINDS</button><button id="openHelp" class="secBtn">⚡ RULES & MOVES</button><button id="exitToMenuTop" class="secBtn danger">EXIT TO MENU</button></div></header>
 <section class="shell"><canvas id="game" width="1280" height="640" aria-label="Overclock Resonance fighting game"></canvas>
-<div id="hud" class="hud hidden" aria-live="polite"><div class="fighterHud"><div id="pName" class="name">PLAYER</div><div class="health"><i id="pHp"></i></div><div class="meter"><i id="pRes"></i></div><div id="pStatus" class="status"></div></div><div class="centerHud"><div id="timerBox" class="timerBox">99</div><button id="exitMatchBtn" class="exitHudBtn">EXIT</button></div><div class="fighterHud right"><div id="eName" class="name">CPU</div><div class="health"><i id="eHp"></i></div><div class="meter"><i id="eRes"></i></div><div id="eStatus" class="status"></div></div></div>
-<div id="menu" class="overlay"><div class="panel"><h2>Choose Your Fighter & Match Setup</h2><p>1 Default Attack + 4 Moves + 1 Ultimate (100% Meter) · Double Jump, Air-Dash & Fast-Fall</p><div id="roster" class="roster"></div><div class="stageRow"><select id="stage" aria-label="Choose arena"></select><select id="modifier" aria-label="Choose round modifier"></select><select id="cpuMode" aria-label="Choose CPU intensity"></select></div><button id="start" class="primary">START MATCH ⚡</button></div></div>
-<div id="bindsModal" class="overlay hidden"><div class="panel"><h2>Remappable Keybinds</h2><p>Click any action chip and press a key. (Left/Right also accept Arrow keys or A/D)</p><div id="bindList" class="bindGrid"></div><div class="stageRow"><button id="resetBinds" class="secBtn">RESET DEFAULTS</button><button id="closeBinds" class="primary">SAVE & CLOSE</button></div></div></div>
-<div id="helpModal" class="overlay hidden"><div class="panel"><h2>Combat, Air Movement & Parry Rules</h2><p><b>Default Attack:</b> Fast combo starter · <b>Moves 1–4:</b> Distinct archetype skills with cooldowns · <b>Ultimate:</b> 100% Resonance Meter burst.<br><b>Air Mobility:</b> Jump in mid-air for <b>Double Jump</b>, press <b>Air-Dash</b> in air, or hold <b>Down/S</b> in air for <b>Fast-Fall</b>.<br><b>Parry & Overclock:</b> Parry deflects strikes & boosts meter (throws beat parry); Overclock activates at ≤35% HP + 100% Meter.</p><button id="closeHelp" class="primary">GOT IT</button></div></div>
+<div id="hud" class="hud hidden" aria-live="polite"><div class="fighterHud"><div id="pName" class="name">PLAYER 1</div><div class="health"><i id="pHp"></i></div><div class="meter"><i id="pRes"></i></div><div id="pStatus" class="status"></div></div><div class="centerHud"><div id="timerBox" class="timerBox">99</div><button id="exitMatchBtn" class="exitHudBtn">EXIT</button></div><div class="fighterHud right"><div id="eName" class="name">CPU</div><div class="health"><i id="eHp"></i></div><div class="meter"><i id="eRes"></i></div><div id="eStatus" class="status"></div></div></div>
+<div id="sandboxBar" class="sandboxBar hidden" aria-label="Practice Sandbox Controls">
+  <button id="sbFillMeter" class="sbBtn" type="button">⚡ FILL METER (100%)</button>
+  <button id="sbResetHp" class="sbBtn alt" type="button">💚 RESET HP (100%)</button>
+  <button id="sbLowHp" class="sbBtn" type="button">🔥 35% HP (OVERCLOCK TEST)</button>
+  <button id="sbDummyMode" class="sbBtn alt" type="button">DUMMY: STAND</button>
+</div>
+<div id="menu" class="overlay"><div class="panel"><h2>Choose Mode, Fighters & Arena</h2><p>1 Default Attack + 4 Moves + 1 Ultimate (100% Meter) · Double Jump, Air-Dash & Fast-Fall</p>
+<div class="stageRow">
+  <select id="matchMode" aria-label="Choose match mode">
+    <option value="1p">Mode: 1P vs CPU</option>
+    <option value="2p">Mode: 2P Local VS</option>
+    <option value="practice">Mode: Practice Sandbox</option>
+  </select>
+  <select id="stage" aria-label="Choose arena"></select>
+  <select id="modifier" aria-label="Choose round modifier"></select>
+  <select id="cpuMode" aria-label="Choose CPU intensity"></select>
+</div>
+<div class="rosterLabel" id="p1RosterLabel">Player 1 Fighter</div>
+<div id="roster" class="roster"></div>
+<div id="p2RosterWrap" style="display:none">
+  <div class="rosterLabel" id="p2RosterLabel">Player 2 / Dummy Fighter</div>
+  <div id="roster2" class="roster"></div>
+</div>
+<button id="start" class="primary">START MATCH ⚡</button></div></div>
+<div id="bindsModal" class="overlay hidden"><div class="panel"><h2>Remappable Keybinds (Player 1)</h2><p>Click any action chip and press a key. (Player 2 uses Arrow keys + Numpad / punctuation keys in 2P VS)</p><div id="bindList" class="bindGrid"></div><div class="stageRow"><button id="resetBinds" class="secBtn">RESET DEFAULTS</button><button id="closeBinds" class="primary">SAVE & CLOSE</button></div></div></div>
+<div id="helpModal" class="overlay hidden"><div class="panel"><h2>Combat, Modes & Sandbox Rules</h2><p><b>1P vs CPU / 2P Local VS / Practice Sandbox:</b> Switch modes at the top of the setup menu. In <b>Practice Sandbox</b>, the timer is infinite, HP auto-regenerates after combos, and top buttons let you instantly fill meter, reset HP, or set 35% HP for Overclock.<br><b>2P Local VS Controls:</b> P2 moves with <b>←/→</b>, jumps with <b>↑</b>, fast-falls with <b>↓</b>, air-dashes with <b>Right Shift</b>, attacks with <b>M / , / . / ; / '</b> (or Numpad 1–5), Ultimate <b>Enter / Numpad 0</b>, Parry <b>[ / Numpad 6</b>, Throw <b>] / Numpad 7</b>, Overclock <b>\ / Numpad 8</b>.</p><button id="closeHelp" class="primary">GOT IT</button></div></div>
 <div id="result" class="overlay hidden"><div class="panel"><h2 id="resultTitle">K.O.!</h2><p id="resultCopy">The round is complete.</p><div class="stageRow"><button id="again" class="primary">REMATCH</button><button id="resultExit" class="secBtn">MAIN MENU</button></div></div></div>
 <div class="mobile" aria-label="Touch controls"><div><button data-bind="left" aria-label="Move left">◀</button><button data-bind="right" aria-label="Move right">▶</button><button data-bind="jump" aria-label="Jump">↑</button><button data-bind="airDash" aria-label="Air Dash">DASH</button></div><div><button class="act" data-bind="defAtk" aria-label="Default">DEF</button><button class="act" data-bind="move1" aria-label="Move 1">M1</button><button class="act" data-bind="move2" aria-label="Move 2">M2</button><button class="act" data-bind="move3" aria-label="Move 3">M3</button><button class="act" data-bind="move4" aria-label="Move 4">M4</button><button class="act" data-bind="ult" aria-label="Ultimate">ULT</button><button class="act" data-bind="parry" aria-label="Parry">PRY</button><button class="act" data-bind="throw" aria-label="Throw">GRP</button><button class="act" data-bind="overclock" aria-label="Overclock">⚡</button></div></div>
 </section><div id="controlsBar" class="controls"></div></main>
@@ -51,32 +74,88 @@ const stages=['The Resonance Foundry','Neo-Port Harbor Freighter','Sky-Vault Obs
 const mods=['Standard','Overdrive / Turbo Speed','Sudden Death','Vampiric Drain','Hyper Meter','Low Gravity','Heavy Gravity','Guard Crush Overload','Slippery Floor','Reverse Controls','Danger Time','Shrinking Arena','Invisible / Flicker','Hot Potato','No Blocking','Mirrored Moveset'];
 const cpuModes=[['standard','CPU: Standard'],['chill','CPU: Chill'],['aggressive','CPU: Aggressive'],['ruthless','CPU: Ruthless']];
 const defaultBinds={left:'KeyA',right:'KeyD',down:'KeyS',jump:'Space',airDash:'ShiftLeft',defAtk:'KeyJ',move1:'KeyK',move2:'KeyU',move3:'KeyO',move4:'KeyR',ult:'KeyF',parry:'KeyI',throw:'KeyT',overclock:'KeyN'};
+const p2Binds={
+  left:['ArrowLeft'],right:['ArrowRight'],down:['ArrowDown'],jump:['ArrowUp'],airDash:['ShiftRight'],
+  defAtk:['KeyM','Numpad1'],move1:['Comma','Numpad2'],move2:['Period','Numpad3'],move3:['Semicolon','Numpad4'],move4:['Quote','Numpad5'],
+  ult:['Enter','Numpad0'],parry:['BracketLeft','Numpad6'],throw:['BracketRight','Numpad7'],overclock:['Backslash','Numpad8']
+};
 const bindLabels=[['left','Move Left'],['right','Move Right'],['down','Fast-Fall / Crouch'],['jump','Jump / Double Jump'],['airDash','Air-Dash'],['defAtk','Default Attack'],['move1','Move 1'],['move2','Move 2'],['move3','Move 3'],['move4','Move 4'],['ult','Ultimate (100% Meter)'],['parry','Parry'],['throw','Throw'],['overclock','Overclock Limit']];
 
 let binds={...defaultBinds},listeningAction=null,overHintTimer=0;
-let keys=new Set(),pressed=new Set(),game=null,last=0,selected='shoto',particles=[],projectiles=[],afterimages=[],shockwaves=[];
+let keys=new Set(),pressed=new Set(),game=null,last=0,selected='shoto',selected2='rushdown',particles=[],projectiles=[],afterimages=[],shockwaves=[];
+const dummyStates=['STAND','JUMP','ATTACK'];
+let dummyStateIdx=0;
 
 function keyName(code){if(!code)return'UNBOUND';if(code.startsWith('Key'))return code.slice(3);if(code.startsWith('Digit'))return code.slice(5);const map={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'SPACE',ShiftLeft:'L-SHIFT',ShiftRight:'R-SHIFT'};return map[code]||code}
-function renderControlsBar(){const bar=document.getElementById('controlsBar');const items=[`←/→ or ${keyName(binds.left)}/${keyName(binds.right)} Move`,`${keyName(binds.jump)} Jump x2`,`${keyName(binds.airDash)} Air-Dash`,`${keyName(binds.down)} Fast-Fall`,`${keyName(binds.defAtk)} Default`,`${keyName(binds.move1)}/${keyName(binds.move2)}/${keyName(binds.move3)}/${keyName(binds.move4)} Moves 1–4`,`${keyName(binds.ult)} Ultimate`,`${keyName(binds.parry)} Parry`,`${keyName(binds.throw)} Throw`,`${keyName(binds.overclock)} Overclock`];bar.innerHTML=items.map(t=>`<span>${t}</span>`).join('')}
+function renderControlsBar(){
+  const bar=document.getElementById('controlsBar');
+  const m=document.getElementById('matchMode').value;
+  if(m==='2p'){
+    bar.innerHTML=[
+      `P1: ${keyName(binds.left)}/${keyName(binds.right)} Move · ${keyName(binds.jump)} Jump · ${keyName(binds.defAtk)}/${keyName(binds.move1)}-${keyName(binds.move4)}/${keyName(binds.ult)} Atk`,
+      `P2: ←/→ Move · ↑ Jump · R-Shift Dash · M/,/./;/' Atk · Enter Ult · [/]/\\ Parry/Throw/Overclock`
+    ].map(t=>`<span>${t}</span>`).join('');
+    return;
+  }
+  const items=[`←/→ or ${keyName(binds.left)}/${keyName(binds.right)} Move`,`${keyName(binds.jump)} Jump x2`,`${keyName(binds.airDash)} Air-Dash`,`${keyName(binds.down)} Fast-Fall`,`${keyName(binds.defAtk)} Default`,`${keyName(binds.move1)}/${keyName(binds.move2)}/${keyName(binds.move3)}/${keyName(binds.move4)} Moves 1–4`,`${keyName(binds.ult)} Ultimate`,`${keyName(binds.parry)} Parry`,`${keyName(binds.throw)} Throw`,`${keyName(binds.overclock)} Overclock`];
+  bar.innerHTML=items.map(t=>`<span>${t}</span>`).join('');
+}
 function renderBindList(){const box=document.getElementById('bindList');box.innerHTML='';bindLabels.forEach(([act,label])=>{const row=document.createElement('div');row.className='bindRow';const span=document.createElement('span');span.textContent=label;const btn=document.createElement('button');btn.type='button';btn.className='keyChip'+(listeningAction===act?' listening':'');btn.textContent=listeningAction===act?'PRESS KEY...':keyName(binds[act]);btn.onclick=()=>{listeningAction=(listeningAction===act?null:act);renderBindList()};row.append(span,btn);box.appendChild(row)})}
 renderControlsBar();
 
-const roster=document.getElementById('roster');styles.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='pick'+(s[0]==='shoto'?' selected':'');b.innerHTML=`<span>${s[3]}</span><b>${s[1]}</b><small>${s[2]}</small>`;b.onclick=()=>{selected=s[0];document.querySelectorAll('.pick').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};roster.appendChild(b)});
-const stageSelect=document.getElementById('stage'),modSelect=document.getElementById('modifier'),cpuSelect=document.getElementById('cpuMode');
+const roster=document.getElementById('roster'),roster2=document.getElementById('roster2');
+styles.forEach(s=>{
+  const b=document.createElement('button');b.type='button';b.className='pick'+(s[0]===selected?' selected':'');
+  b.innerHTML=`<span>${s[3]}</span><b>${s[1]}</b><small>${s[2]}</small>`;
+  b.onclick=()=>{selected=s[0];roster.querySelectorAll('.pick').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};
+  roster.appendChild(b);
+
+  const b2=document.createElement('button');b2.type='button';b2.className='pick'+(s[0]===selected2?' selected2':'');
+  b2.innerHTML=`<span>${s[3]}</span><b>${s[1]}</b><small>${s[2]}</small>`;
+  b2.onclick=()=>{selected2=s[0];roster2.querySelectorAll('.pick').forEach(x=>x.classList.remove('selected2'));b2.classList.add('selected2')};
+  roster2.appendChild(b2);
+});
+
+const matchModeSelect=document.getElementById('matchMode'),stageSelect=document.getElementById('stage'),modSelect=document.getElementById('modifier'),cpuSelect=document.getElementById('cpuMode');
 stages.forEach((s,i)=>stageSelect.add(new Option(s,i)));
 mods.forEach((s,i)=>modSelect.add(new Option(s,i)));
 cpuModes.forEach(([v,l])=>cpuSelect.add(new Option(l,v)));
 
+function syncSetupVisibility(){
+  const m=matchModeSelect.value;
+  document.getElementById('p2RosterWrap').style.display=(m==='2p'||m==='practice')?'block':'none';
+  document.getElementById('p2RosterLabel').textContent=m==='2p'?'Player 2 Fighter':'Practice Dummy Fighter';
+  cpuSelect.style.display=m==='1p'?'inline-block':'none';
+  renderControlsBar();
+}
+matchModeSelect.onchange=syncSetupVisibility;
+syncSetupVisibility();
+
 function applyStyle(f,id){const s=styles.find(a=>a[0]===id)||styles[0];f.id=s[0];f.name=s[1];f.style=s[2];f.icon=s[3];f.color=s[4];f.accent=s[5];f.speed=s[6];f.dmgMult=s[7];f.spdMult=s[8];f.rangeMult=s[9];f.silhouette=s[10];f.moveNames=s.slice(11)}
-function fighter(id,x,cpu=false){const f={x,y:FLOOR,vx:0,vy:0,face:x<W/2?1:-1,hp:100,res:0,cpu,id:'',name:'',style:'',icon:'⚡',color:'#6ed8ef',accent:'#1e6f9f',speed:310,dmgMult:1,spdMult:1,rangeMult:1,silhouette:'balanced',moveNames:[],ground:true,jumpsLeft:2,airDashLeft:1,airDashTimer:0,action:null,phase:'',phaseTimer:0,phaseTotal:0.1,didHit:false,cd:{move1:0,move2:0,move3:0,move4:0},parry:0,parryLanded:false,parryRecovery:0,counterBoost:0,over:false,overTime:0,cool:0,hitStun:0,aiTimer:0,anim:0,ghostTimer:0,lastMoveLabel:''};applyStyle(f,id);return f}
+function fighter(id,x,ctrl='p1'){const f={x,y:FLOOR,vx:0,vy:0,face:x<W/2?1:-1,hp:100,res:0,ctrl,id:'',name:'',style:'',icon:'⚡',color:'#6ed8ef',accent:'#1e6f9f',speed:310,dmgMult:1,spdMult:1,rangeMult:1,silhouette:'balanced',moveNames:[],ground:true,jumpsLeft:2,airDashLeft:1,airDashTimer:0,action:null,phase:'',phaseTimer:0,phaseTotal:0.1,didHit:false,cd:{move1:0,move2:0,move3:0,move4:0},parry:0,parryLanded:false,parryRecovery:0,counterBoost:0,over:false,overTime:0,cool:0,hitStun:0,regenDelay:0,aiTimer:0,anim:0,ghostTimer:0,lastMoveLabel:''};applyStyle(f,id);return f}
 
 function burst(x,y,color,n,spd=240){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=60+Math.random()*spd;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.55,maxLife:.55,color,r:2.5+Math.random()*5})}}
 function spawnProj(owner,x,y,vx,vy,dmg,color,radius=12,life=1.7){projectiles.push({owner,x,y,vx,vy,dmg,color,radius,life,maxLife:life,spin:0})}
 function spawnWave(x,y,color,maxR=130,lineW=5){shockwaves.push({x,y,r:12,maxR,life:0.28,maxLife:0.28,color,lineW})}
 function addGhost(f){afterimages.push({x:f.x,y:f.y,face:f.face,color:f.color,silhouette:f.silhouette,life:0.22,maxLife:0.22})}
 
-function showMenu(){game=null;particles=[];projectiles=[];afterimages=[];shockwaves=[];overHintTimer=0;document.getElementById('hud').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('menu').classList.remove('hidden')}
-function start(){const enemy=styles[Math.floor(Math.random()*styles.length)][0];particles=[];projectiles=[];afterimages=[];shockwaves=[];overHintTimer=0;game={p:fighter(selected,340),e:fighter(enemy,940,true),stage:+stageSelect.value,mod:+modSelect.value,cpuMode:cpuSelect.value,time:99,swapped:false,ended:false,shake:0};if(game.mod===2){game.p.hp=25;game.e.hp=25;game.p.res=100;game.e.res=100}if(game.mod===4){game.p.res=100;game.e.res=100}document.getElementById('menu').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('hud').classList.remove('hidden');updateHud()}
+function showMenu(){game=null;particles=[];projectiles=[];afterimages=[];shockwaves=[];overHintTimer=0;document.getElementById('hud').classList.add('hidden');document.getElementById('sandboxBar').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('menu').classList.remove('hidden')}
+function start(){
+  const mode=matchModeSelect.value;
+  const enemy=mode==='1p'?styles[Math.floor(Math.random()*styles.length)][0]:selected2;
+  const p2Ctrl=mode==='2p'?'p2':mode==='practice'?'dummy':'cpu';
+  particles=[];projectiles=[];afterimages=[];shockwaves=[];overHintTimer=0;dummyStateIdx=0;
+  document.getElementById('sbDummyMode').textContent='DUMMY: STAND';
+  game={mode,p:fighter(selected,340,'p1'),e:fighter(enemy,940,p2Ctrl),stage:+stageSelect.value,mod:+modSelect.value,cpuMode:cpuSelect.value,time:99,swapped:false,ended:false,shake:0};
+  if(mode==='practice'){game.p.res=100;game.e.res=100}
+  if(game.mod===2&&mode!=='practice'){game.p.hp=25;game.e.hp=25;game.p.res=100;game.e.res=100}
+  if(game.mod===4){game.p.res=100;game.e.res=100}
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('sandboxBar').classList.toggle('hidden',mode!=='practice');
+  updateHud();
+}
 
 document.getElementById('start').onclick=start;
 document.getElementById('again').onclick=start;
@@ -89,7 +168,18 @@ document.getElementById('resetBinds').onclick=()=>{binds={...defaultBinds};liste
 document.getElementById('openHelp').onclick=()=>document.getElementById('helpModal').classList.remove('hidden');
 document.getElementById('closeHelp').onclick=()=>document.getElementById('helpModal').classList.add('hidden');
 
-function finish(loser,winner,reason='K.O.'){if(!game||game.ended)return;game.ended=true;loser.hp=0;game.shake=14;spawnWave(loser.x,loser.y-48,'#ff668a',210,7);updateHud();setTimeout(()=>{if(!game||!game.ended)return;document.getElementById('resultTitle').textContent=winner===game.p?'YOU WIN — K.O.!':'CPU WINS — K.O.!';document.getElementById('resultCopy').textContent=`${reason} · ${stages[game.stage]} · ${mods[game.mod]}`;document.getElementById('result').classList.remove('hidden')},480)}
+// Practice Sandbox Toolbar actions
+document.getElementById('sbFillMeter').onclick=()=>{if(!game)return;game.p.res=100;game.e.res=100;spawnWave(game.p.x,game.p.y-48,'#ffd568',95,4);burst(game.p.x,game.p.y-48,'#ffd568',14,220);updateHud()};
+document.getElementById('sbResetHp').onclick=()=>{if(!game)return;game.p.hp=100;game.e.hp=100;game.p.over=false;game.e.over=false;game.p.cool=0;game.e.cool=0;spawnWave(game.p.x,game.p.y-48,'#55cf92',95,4);spawnWave(game.e.x,game.e.y-48,'#55cf92',95,4);updateHud()};
+document.getElementById('sbLowHp').onclick=()=>{if(!game)return;game.p.hp=35;game.e.hp=35;game.p.res=100;game.e.res=100;game.p.cool=0;game.e.cool=0;spawnWave(game.p.x,game.p.y-48,'#ff668a',95,4);updateHud()};
+document.getElementById('sbDummyMode').onclick=()=>{dummyStateIdx=(dummyStateIdx+1)%dummyStates.length;document.getElementById('sbDummyMode').textContent='DUMMY: '+dummyStates[dummyStateIdx]};
+
+function finish(loser,winner,reason='K.O.'){
+  if(!game||game.ended||game.mode==='practice')return;
+  game.ended=true;loser.hp=0;game.shake=14;spawnWave(loser.x,loser.y-48,'#ff668a',210,7);updateHud();
+  const winLabel=game.mode==='2p'?(winner===game.p?'PLAYER 1 WINS — K.O.!':'PLAYER 2 WINS — K.O.!'):(winner===game.p?'YOU WIN — K.O.!':'CPU WINS — K.O.!');
+  setTimeout(()=>{if(!game||!game.ended)return;document.getElementById('resultTitle').textContent=winLabel;document.getElementById('resultCopy').textContent=`${reason} · ${stages[game.stage]} · ${mods[game.mod]}`;document.getElementById('result').classList.remove('hidden')},480);
+}
 
 function canOverclock(f){return f.hp<=35&&f.res>=100&&f.cool<=0&&!f.over&&f.hitStun<=0}
 function activateOverclock(f){if(!canOverclock(f))return false;f.over=true;f.overTime=12;f.res=0;f.action=null;f.phase='';f.parry=0;f.parryRecovery=0;game.shake=9;spawnWave(f.x,f.y-50,'#ffd568',180,6);burst(f.x,f.y-50,'#ffe568',26,320);burst(f.x,f.y-50,'#63d8ef',14,240);return true}
@@ -105,16 +195,15 @@ const moveSpecs={
 
 function startAction(f,slot){
   if(f.action||f.hitStun>0||f.parry>0||f.parryRecovery>0)return false;
-  if(slot==='ult'){if(f.res<100)return false;f.res=0}
+  if(slot==='ult'){if(f.res<100)return false;if(game.mode!=='practice')f.res=0}
   else if(f.cd[slot]>0)return false;
-  const spec=moveSpecs[slot];
-  if(!spec)return false;
+  const spec=moveSpecs[slot];if(!spec)return false;
   const spd=Math.max(0.75,f.spdMult*(f.over?1.15:1));
   f.action=slot;f.phase='startup';f.phaseTimer=spec[0]/spd;f.phaseTotal=f.phaseTimer;f.didHit=false;
   const idxMap={move1:0,move2:1,move3:2,move4:3,ult:4};
   f.lastMoveLabel=slot==='defAtk'?'Default':(f.moveNames[idxMap[slot]]||slot.toUpperCase());
   const cdMap={move1:1.35,move2:2.1,move3:1.9,move4:2.8};
-  if(cdMap[slot])f.cd[slot]=cdMap[slot];
+  if(cdMap[slot])f.cd[slot]=game.mode==='practice'?0.35:cdMap[slot];
   if(spec[7]){f.vx=f.face*spec[7]*(f.over?1.15:1);addGhost(f)}
   if(slot==='ult'){game.shake=10;spawnWave(f.x,f.y-50,'#ffd568',190,6);burst(f.x,f.y-50,'#ffd568',24,330);burst(f.x,f.y-50,f.color,16,250)}
   return true;
@@ -132,7 +221,8 @@ function resolveHit(attacker,target,damage,force=1,isThrow=false,label='Hit'){
   }
   const cMult=target.counterBoost>0?1.25:1,oMult=attacker.over?1.18:1,mMult=game.mod===2?3:1;
   const actual=damage*(isThrow?1:attacker.dmgMult)*cMult*oMult*mMult;
-  target.hp=Math.max(0,target.hp-actual);
+  target.hp=Math.max(game.mode==='practice'?1:0,target.hp-actual);
+  target.regenDelay=2.0;
   target.res=Math.min(100,target.res+actual*2.5);
   attacker.res=Math.min(100,attacker.res+actual*1.6);
   const heavyKnock=force*(attacker.silhouette==='juggernaut'||attacker.silhouette==='titan'?1.2:1);
@@ -156,8 +246,32 @@ function performActiveHitbox(f){
   if(dx>=-28&&dx<=reach&&dy<120)resolveHit(f,enemy,dmg,force,false,f.lastMoveLabel);
 }
 
-function held(action){if(action==='left')return keys.has(binds.left)||keys.has('ArrowLeft');if(action==='right')return keys.has(binds.right)||keys.has('ArrowRight');if(action==='down')return keys.has(binds.down)||keys.has('ArrowDown');return keys.has(binds[action])}
-function justPressed(action){if(action==='left')return pressed.has(binds.left)||pressed.has('ArrowLeft');if(action==='right')return pressed.has(binds.right)||pressed.has('ArrowRight');if(action==='down')return pressed.has(binds.down)||pressed.has('ArrowDown');if(action==='jump')return pressed.has(binds.jump)||pressed.has('Space')||pressed.has('ArrowUp');return pressed.has(binds[action])}
+function heldP1(action){
+  if(game.mode==='2p'){
+    if(action==='left')return keys.has(binds.left);
+    if(action==='right')return keys.has(binds.right);
+    if(action==='down')return keys.has(binds.down);
+    return keys.has(binds[action]);
+  }
+  if(action==='left')return keys.has(binds.left)||keys.has('ArrowLeft');
+  if(action==='right')return keys.has(binds.right)||keys.has('ArrowRight');
+  if(action==='down')return keys.has(binds.down)||keys.has('ArrowDown');
+  return keys.has(binds[action]);
+}
+function justPressedP1(action){
+  if(game.mode==='2p'){
+    if(action==='jump')return pressed.has(binds.jump)||pressed.has('Space');
+    return pressed.has(binds[action]);
+  }
+  if(action==='left')return pressed.has(binds.left)||pressed.has('ArrowLeft');
+  if(action==='right')return pressed.has(binds.right)||pressed.has('ArrowRight');
+  if(action==='down')return pressed.has(binds.down)||pressed.has('ArrowDown');
+  if(action==='jump')return pressed.has(binds.jump)||pressed.has('Space')||pressed.has('ArrowUp');
+  return pressed.has(binds[action]);
+}
+
+function heldP2(action){return (p2Binds[action]||[]).some(k=>keys.has(k))}
+function justPressedP2(action){return (p2Binds[action]||[]).some(k=>pressed.has(k))}
 
 function doJumpOrDoubleJump(f){
   if(f.hitStun>0)return;
@@ -166,13 +280,14 @@ function doJumpOrDoubleJump(f){
   else if(f.jumpsLeft>0){f.vy=jumpVel*0.92;f.jumpsLeft--;spawnWave(f.x,f.y,'#63d8ef',54,3);burst(f.x,f.y,'#63d8ef',12,170)}
 }
 
-function doAirDash(f){
+function doAirDash(f,dir){
   if(f.ground||f.airDashLeft<=0||f.hitStun>0)return;
-  const dir=held('left')?-1:held('right')?1:f.face;
   f.face=dir;f.vx=dir*640*(f.over?1.15:1);f.vy=-90;f.airDashLeft--;f.airDashTimer=0.17;addGhost(f);burst(f.x,f.y-44,'#63d8ef',12,190);
 }
 
-function playerControl(f,dt){
+function humanControl(f,dt,isP2=false){
+  const held=isP2?heldP2:heldP1;
+  const justPressed=isP2?justPressedP2:justPressedP1;
   const left=held('left'),right=held('right'),down=held('down');
   let dir=(right?1:0)-(left?1:0);
   if(game.mod===9&&game.time>84)dir=-dir;
@@ -184,9 +299,9 @@ function playerControl(f,dt){
   }
   if(!f.ground&&down&&f.vy>-60)f.vy+=1950*dt;
   if(justPressed('jump'))doJumpOrDoubleJump(f);
-  if(justPressed('airDash'))doAirDash(f);
-  if(justPressed('overclock')||((keys.has(binds.move1)&&keys.has(binds.move2))&&(pressed.has(binds.move1)||pressed.has(binds.move2)))){
-    if(!activateOverclock(f))overHintTimer=1.2;
+  if(justPressed('airDash'))doAirDash(f,dir||f.face);
+  if(justPressed('overclock')||(!isP2&&keys.has(binds.move1)&&keys.has(binds.move2)&&(pressed.has(binds.move1)||pressed.has(binds.move2)))){
+    if(!activateOverclock(f)&&!isP2)overHintTimer=1.2;
   }
   if(justPressed('defAtk'))startAction(f,'defAtk');
   if(justPressed('move1'))startAction(f,'move1');
@@ -196,6 +311,19 @@ function playerControl(f,dt){
   if(justPressed('ult'))startAction(f,'ult');
   if(justPressed('parry'))triggerParry(f);
   if(justPressed('throw'))doThrow(f);
+}
+
+function dummyControl(f,dt){
+  const enemy=game.p;
+  f.face=enemy.x>=f.x?1:-1;
+  f.vx*=Math.pow(0.003,dt);
+  const st=dummyStates[dummyStateIdx];
+  f.aiTimer-=dt;
+  if(f.aiTimer<=0){
+    f.aiTimer=0.75;
+    if(st==='JUMP'&&f.ground)doJumpOrDoubleJump(f);
+    else if(st==='ATTACK')startAction(f,'defAtk');
+  }
 }
 
 function aiControl(f,dt){
@@ -221,7 +349,7 @@ function aiControl(f,dt){
       else if(f.cd.move4<=0)startAction(f,'move4');
       else doThrow(f);
     }else if(dist>220&&f.cd.move1<=0&&Math.random()<cfg.aggro){startAction(f,'move1')}
-    if(Math.random()<cfg.air){if(f.ground||f.jumpsLeft>0)doJumpOrDoubleJump(f);else if(f.airDashLeft>0)doAirDash(f)}
+    if(Math.random()<cfg.air){if(f.ground||f.jumpsLeft>0)doJumpOrDoubleJump(f);else if(f.airDashLeft>0)doAirDash(f,f.face)}
     if(dist<115&&Math.random()<cfg.parry)triggerParry(f);
   }
 }
@@ -236,6 +364,13 @@ function stepFighter(f,dt){
   if(f.parry>0){f.parry=Math.max(0,f.parry-dt);if(f.parry===0&&!f.parryLanded)f.parryRecovery=0.35}
   for(const k of Object.keys(f.cd))if(f.cd[k]>0)f.cd[k]=Math.max(0,f.cd[k]-dt);
   if(game.mod===4)f.res=Math.min(100,f.res+14*dt);
+
+  // Practice Sandbox auto HP regeneration after combo ends
+  if(game.mode==='practice'&&f.hp<100){
+    if(f.regenDelay>0)f.regenDelay-=dt;
+    else f.hp=Math.min(100,f.hp+45*dt);
+  }
+
   if(f.over){f.overTime-=dt;if(f.overTime<=0){f.over=false;f.cool=3}}
   else if(f.cool>0)f.cool=Math.max(0,f.cool-dt);
   if(f.action&&f.hitStun<=0){
@@ -246,12 +381,16 @@ function stepFighter(f,dt){
       else{f.action=null;f.phase='';f.phaseTimer=0}
     }
   }
-  if(f.hitStun<=0){if(f.cpu)aiControl(f,dt);else playerControl(f,dt)}
+  if(f.hitStun<=0){
+    if(f.ctrl==='cpu')aiControl(f,dt);
+    else if(f.ctrl==='dummy')dummyControl(f,dt);
+    else humanControl(f,dt,f.ctrl==='p2');
+  }
   const grav=game.mod===5?660:game.mod===6?1650:1150;
   if(f.airDashTimer<=0)f.vy+=grav*dt;
   f.x+=f.vx*dt;f.y+=f.vy*dt;
   if(f.y>=FLOOR){f.y=FLOOR;f.vy=0;f.ground=true;f.jumpsLeft=2;f.airDashLeft=1}else f.ground=false;
-  const wallPad=game.mod===11?120+Math.min(340,game.time*3.2):45;
+  const wallPad=game.mod===11&&game.mode!=='practice'?120+Math.min(340,game.time*3.2):45;
   f.x=Math.max(wallPad,Math.min(W-wallPad,f.x));
 }
 
@@ -271,22 +410,24 @@ function statusInfo(f){
   const cds=`M1:${f.cd.move1.toFixed(1)} M2:${f.cd.move2.toFixed(1)} M3:${f.cd.move3.toFixed(1)} M4:${f.cd.move4.toFixed(1)}`;
   if(f.over)return{txt:`⚡ OVERCLOCK ${f.overTime.toFixed(1)}s · ${cds}`,cls:'active'};
   if(f.cool>0)return{txt:`EXHAUSTED ${f.cool.toFixed(1)}s · ${cds}`,cls:''};
-  if(canOverclock(f))return{txt:`⚡ OVERCLOCK READY (${keyName(binds.overclock)}) · ${cds}`,cls:'ready'};
+  if(canOverclock(f))return{txt:`⚡ OVERCLOCK READY (${f.ctrl==='p2'?'\\':keyName(binds.overclock)}) · ${cds}`,cls:'ready'};
   if(overHintTimer>0&&f===game.p)return{txt:`NEED ≤35% HP & 100% METER FOR OVERCLOCK · ${cds}`,cls:'ready'};
-  if(f.res>=100)return{txt:`ULT READY (${keyName(binds.ult)}) · ${cds}`,cls:'ready'};
+  if(f.res>=100)return{txt:`ULT READY (${f.ctrl==='p2'?'ENTER':keyName(binds.ult)}) · ${cds}`,cls:'ready'};
   return{txt:`RES ${Math.floor(f.res)}% · ${cds}`,cls:''};
 }
 
 function updateHud(){
   if(!game)return;
   const p=game.p,e=game.e;
-  document.getElementById('timerBox').textContent=Math.ceil(game.time);
+  document.getElementById('timerBox').textContent=game.mode==='practice'?'∞':Math.ceil(game.time);
   document.getElementById('pHp').style.width=`${Math.max(0,Math.min(100,p.hp))}%`;
   document.getElementById('eHp').style.width=`${Math.max(0,Math.min(100,e.hp))}%`;
   document.getElementById('pRes').style.width=`${Math.max(0,Math.min(100,p.res))}%`;
   document.getElementById('eRes').style.width=`${Math.max(0,Math.min(100,e.res))}%`;
-  document.getElementById('pName').textContent=`${p.icon} ${p.name}`+(p.over?' · OVERCLOCK':'');
-  document.getElementById('eName').textContent=`CPU ${e.icon} ${e.name}`+(e.over?' · OVERCLOCK':'');
+  const pTag=game.mode==='2p'?'P1 ':'';
+  const eTag=game.mode==='2p'?'P2 ':game.mode==='practice'?'DUMMY ':'CPU ';
+  document.getElementById('pName').textContent=`${pTag}${p.icon} ${p.name}`+(p.over?' · OVERCLOCK':'');
+  document.getElementById('eName').textContent=`${eTag}${e.icon} ${e.name}`+(e.over?' · OVERCLOCK':'');
   const ps=statusInfo(p),es=statusInfo(e);
   const pEl=document.getElementById('pStatus'),eEl=document.getElementById('eStatus');
   pEl.textContent=ps.txt;pEl.className='status '+ps.cls;eEl.textContent=es.txt;eEl.className='status '+es.cls;
@@ -379,7 +520,7 @@ function drawWorld(){
   ctx.save();
   if(game&&game.shake>0)ctx.translate((Math.random()-0.5)*game.shake,(Math.random()-0.5)*game.shake);
   drawStageBackdrop(st,t);
-  if(game&&game.mod===11){const wallPad=120+Math.min(340,game.time*3.2);ctx.fillStyle='#ff668a33';ctx.fillRect(0,0,wallPad,FLOOR);ctx.fillRect(W-wallPad,0,wallPad,FLOOR)}
+  if(game&&game.mod===11&&game.mode!=='practice'){const wallPad=120+Math.min(340,game.time*3.2);ctx.fillStyle='#ff668a33';ctx.fillRect(0,0,wallPad,FLOOR);ctx.fillRect(W-wallPad,0,wallPad,FLOOR)}
   for(const g of afterimages){ctx.save();ctx.translate(g.x,g.y);ctx.scale(g.face,1);ctx.globalAlpha=Math.max(0,0.35*(g.life/g.maxLife));ctx.fillStyle=g.color;ctx.beginPath();addRoundRect(-20,-76,40,74,10);ctx.fill();ctx.restore()}
   for(const sw of shockwaves){ctx.save();ctx.globalAlpha=Math.max(0,sw.life/sw.maxLife);ctx.strokeStyle=sw.color;ctx.lineWidth=sw.lineW;ctx.beginPath();ctx.arc(sw.x,sw.y,sw.r,0,Math.PI*2);ctx.stroke();ctx.restore()}
   if(game){
@@ -399,7 +540,7 @@ function loop(now){
   const dt=Math.min(0.033,(now-last)/1000||0);last=now;
   if(overHintTimer>0)overHintTimer=Math.max(0,overHintTimer-dt);
   if(game&&!game.ended){
-    game.time=Math.max(0,game.time-dt);
+    if(game.mode!=='practice')game.time=Math.max(0,game.time-dt);
     if(game.shake>0)game.shake=Math.max(0,game.shake-dt*38);
     if(game.mod===15&&!game.swapped&&game.time<=50){
       game.swapped=true;const pId=game.p.id,eId=game.e.id;
@@ -407,12 +548,12 @@ function loop(now){
       burst(game.p.x,game.p.y-50,'#63d8ef',16);burst(game.e.x,game.p.y-50,'#ff668a',16);
     }
     stepFighter(game.p,dt);stepFighter(game.e,dt);stepProjectiles(dt);
-    if(game.mod===3){for(const f of [game.p,game.e])f.hp=Math.max(1,f.hp-0.85*dt)}
+    if(game.mod===3&&game.mode!=='practice'){for(const f of [game.p,game.e])f.hp=Math.max(1,f.hp-0.85*dt)}
     for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=340*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);
     for(const g of afterimages)g.life-=dt;afterimages=afterimages.filter(g=>g.life>0);
     for(const sw of shockwaves){sw.life-=dt;sw.r+=(sw.maxR-12)*(dt/sw.maxLife)}shockwaves=shockwaves.filter(sw=>sw.life>0);
     updateHud();
-    if(game.time<=0){const win=game.p.hp>=game.e.hp?game.p:game.e;const lose=win===game.p?game.e:game.p;finish(lose,win,'Time Over')}
+    if(game.mode!=='practice'&&game.time<=0){const win=game.p.hp>=game.e.hp?game.p:game.e;const lose=win===game.p?game.e:game.p;finish(lose,win,'Time Over')}
   }
   drawWorld();pressed.clear();requestAnimationFrame(loop);
 }
