@@ -181,7 +181,7 @@ function stepPlatforms(dt){
 }
 
 function burst(x,y,color,n,spd=240){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=60+Math.random()*spd;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.55,maxLife:.55,color,r:2.5+Math.random()*5})}}
-function spawnProj(owner,x,y,vx,vy,dmg,color,radius=12,life=1.7){projectiles.push({owner,x,y,vx,vy,dmg,color,radius,life,maxLife:life,spin:0})}
+function spawnProj(owner,x,y,vx,vy,dmg,color,radius=12,life=1.7){projectiles.push({owner,x,y,prevY:y,vx,vy,dmg,color,radius,life,maxLife:life,spin:0})}
 function spawnWave(x,y,color,maxR=130,lineW=5){shockwaves.push({x,y,r:12,maxR,life:0.28,maxLife:0.28,color,lineW})}
 function addGhost(f){afterimages.push({x:f.x,y:f.y,face:f.face,color:f.color,silhouette:f.silhouette,life:0.22,maxLife:0.22})}
 
@@ -190,8 +190,10 @@ function spawnShockMine(owner,x,y){
     owner,
     x:Math.max(70,Math.min(W-70,x)),
     y:Math.min(FLOOR-14,y),
+    prevY:Math.min(FLOOR-14,y),
     vx:owner.face*140,
     vy:-110,
+    onPlatform:null,
     radius:20,
     triggerRadius:58,
     dmg:17,
@@ -304,12 +306,17 @@ function triggerUniqueSpecial(f){
       }
       break;
     case 'zoner':
-      f.vx=-f.face*390;f.vy=-380;f.ground=false;
+      f.onPlatform=null;
+      f.ground=false;
+      f.vx=-f.face*390;
+      f.vy=-380;
       spawnProj(f,f.x+f.face*26,f.y-54,f.face*620,-70,11,'#78bfef',11,1.6);
       spawnProj(f,f.x+f.face*26,f.y-54,f.face*620,65,11,'#78bfef',11,1.6);
       break;
     case 'vortex': {
       const oldX=f.x;
+      f.onPlatform=null;
+      f.ground=false;
       f.x=Math.max(70,Math.min(W-70,enemy.x-f.face*85));
       f.face=enemy.x>=f.x?1:-1;
       spawnWave(oldX,f.y-48,'#9a7bea',80,4);
@@ -328,8 +335,10 @@ function triggerUniqueSpecial(f){
       burst(f.x,f.y-48,'#78d5a6',16,220);
       break;
     case 'pixie':
+      f.onPlatform=null;
+      f.ground=false;
       f.x=Math.max(60,Math.min(W-60,f.x+f.face*210));
-      f.vy=-320;f.ground=false;
+      f.vy=-320;
       spawnWave(f.x,f.y-48,'#65e3cf',85,3);
       burst(f.x,f.y-48,'#65e3cf',16,260);
       break;
@@ -356,7 +365,10 @@ function triggerUniqueSpecial(f){
       spawnWave(f.x+f.face*36,f.y-46,'#b98070',120,5);
       break;
     case 'guerrilla':
-      f.vx=-f.face*460;f.vy=-340;f.ground=false;
+      f.onPlatform=null;
+      f.ground=false;
+      f.vx=-f.face*460;
+      f.vy=-340;
       burst(f.x,f.y-46,'#66cfc4',20,250);
       break;
     case 'rng': {
@@ -369,7 +381,9 @@ function triggerUniqueSpecial(f){
         spawnWave(f.x,f.y-48,'#ffd568',110,4);
         f.lastMoveLabel='SP: Jackpot +22%!';
       }else{
-        f.vy=-680;f.ground=false;f.vx=f.face*340;
+        f.onPlatform=null;
+        f.ground=false;
+        f.vy=-680;f.vx=f.face*340;
         burst(f.x,f.y-48,'#eea7bd',18,260);
         f.lastMoveLabel='SP: Spring Launch!';
       }
@@ -462,7 +476,7 @@ function justPressedP1(action){
     return pressed.has(binds[action]);
   }
   if(action==='left')return pressed.has(binds.left)||pressed.has('ArrowLeft');
-  if(action==='right')return pressed.has(binds.right)||pressed.has('ArrowRight');
+  if(action==='right')return pressed.has(binds.right)||keys.has('ArrowRight');
   if(action==='down')return pressed.has(binds.down)||pressed.has('ArrowDown');
   if(action==='jump')return pressed.has(binds.jump)||pressed.has('Space')||pressed.has('ArrowUp');
   return pressed.has(binds[action]);
@@ -601,10 +615,11 @@ function stepFighter(f,dt){
   }
 
   if(f.onPlatform){
-    f.x+=f.onPlatform.vx*dt;
+    f.x+=(f.vx+f.onPlatform.vx)*dt;
     f.y=f.onPlatform.y;
     f.vy=0;
     f.ground=true;
+
     const halfW=f.onPlatform.w*0.5+14;
     if(Math.abs(f.x-f.onPlatform.x)>halfW){
       f.onPlatform=null;
@@ -645,16 +660,55 @@ function stepMines(dt){
     const m=mines[i];
     m.life-=dt;
     m.pulse+=dt*9;
-    if(m.armTimer>0){
-      m.armTimer=Math.max(0,m.armTimer-dt);
+    m.prevY=m.y;
+
+    if(m.onPlatform){
+      m.x+=(m.vx+m.onPlatform.vx)*dt;
+      m.y=m.onPlatform.y-m.radius*0.65;
+      m.vy=0;
+      m.vx*=Math.pow(0.06,dt);
+      const halfW=m.onPlatform.w*0.5+m.radius;
+      if(Math.abs(m.x-m.onPlatform.x)>halfW){
+        m.onPlatform=null;
+      }
+    }else{
       m.vy+=950*dt;
       m.x+=m.vx*dt;
       m.y+=m.vy*dt;
-      m.vx*=Math.pow(0.05,dt);
-      if(m.y>=FLOOR-14){m.y=FLOOR-14;m.vy=0;m.vx=0}
+      m.vx*=Math.pow(0.08,dt);
+
+      if(m.vy>=0){
+        for(const plat of platforms){
+          const deckY=plat.y-m.radius*0.65;
+          const withinX=Math.abs(m.x-plat.x)<=plat.w*0.5+m.radius*0.8;
+          const crossedTop=m.prevY<=plat.y+8&&m.y>=deckY;
+          if(withinX&&crossedTop){
+            if(m.vy>220){
+              m.vy=-m.vy*0.32;
+              m.y=deckY-2;
+              burst(m.x,plat.y,'#87c86b',6,110);
+            }else{
+              m.y=deckY;
+              m.vy=0;
+              m.onPlatform=plat;
+            }
+            break;
+          }
+        }
+      }
+
+      if(!m.onPlatform&&m.y>=FLOOR-14){
+        m.y=FLOOR-14;
+        if(m.vy>220){m.vy=-m.vy*0.28}
+        else{m.vy=0;m.vx=0}
+      }
     }
+
+    m.x=Math.max(55,Math.min(W-55,m.x));
+
     const target=m.owner===game.p?game.e:game.p;
     const dist=Math.hypot(target.x-m.x,(target.y-42)-m.y);
+    if(m.armTimer>0)m.armTimer=Math.max(0,m.armTimer-dt);
     if(m.armTimer<=0&&dist<=m.triggerRadius){
       spawnWave(m.x,m.y,'#87c86b',135,5);
       spawnWave(m.x,m.y,'#ffd568',85,3);
@@ -697,7 +751,26 @@ function stepPuppetDecoys(dt){
 
 function stepProjectiles(dt){
   for(let i=projectiles.length-1;i>=0;i--){
-    const pr=projectiles[i];pr.x+=pr.vx*dt;pr.y+=pr.vy*dt;pr.life-=dt;pr.spin+=dt*14;
+    const pr=projectiles[i];
+    pr.prevY=pr.y;
+    pr.x+=pr.vx*dt;
+    pr.y+=pr.vy*dt;
+    pr.life-=dt;
+    pr.spin+=dt*14;
+
+    if(pr.vy>0){
+      for(const plat of platforms){
+        const withinX=Math.abs(pr.x-plat.x)<=plat.w*0.5+pr.radius;
+        const crossedTop=pr.prevY<=plat.y+pr.radius&&pr.y+pr.radius>=plat.y;
+        if(withinX&&crossedTop){
+          pr.y=plat.y-pr.radius-1;
+          pr.vy=-Math.max(180,Math.abs(pr.vy)*0.72);
+          burst(pr.x,plat.y,pr.color,7,140);
+          break;
+        }
+      }
+    }
+
     if(Math.random()<0.65)particles.push({x:pr.x,y:pr.y,vx:-pr.vx*0.12+(Math.random()-0.5)*50,vy:(Math.random()-0.5)*50,life:0.22,maxLife:0.22,color:pr.color,r:3+Math.random()*3});
     const target=pr.owner===game.p?game.e:game.p;
     if(Math.abs(pr.x-target.x)<pr.radius+24&&Math.abs(pr.y-(target.y-46))<pr.radius+38){
@@ -741,6 +814,16 @@ window.addEventListener('keydown',e=>{
   if(!keys.has(e.code))pressed.add(e.code);keys.add(e.code);
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{
+  keys.clear();
+  pressed.clear();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    keys.clear();
+    pressed.clear();
+  }
+});
 document.querySelectorAll('.mobile button').forEach(b=>{
   const act=b.dataset.bind;
   const getCode=()=>act==='left'?binds.left:act==='right'?binds.right:act==='jump'?binds.jump:act==='down'?binds.down:binds[act];
